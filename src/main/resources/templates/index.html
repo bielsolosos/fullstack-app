@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link th:href="@{/css/main.css}" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.0"></script>
+    <title>Gerenciador de Itens</title>
+  </head>
+  <body
+    class="bg-olive-200 text-zinc-100 min-h-screen font-sans flex flex-col justify-between"
+  >
+    <main class="h-full w-full">
+      <section class="flex justify-between">
+        <h1 class="text-2xl text-primary bg-red-600">
+          Teste do que renderizar
+        </h1>
+
+        <h1 class="text-2xl text-primary bg-blue-400">
+          Renderizando de boassaaaaaaaa
+        </h1>
+      </section>
+
+      <section class="mt-6">
+        <ul>
+          <div th:each="item: ${items}">
+            <span th:text="${item.id}" class="bg-indigo-400 w-48 h-48"
+              >Nome default</span
+            >
+            <span th:text="${item.nome}" class="bg-indigo-400 w-48 h-48"
+              >Nome default</span
+            >
+          </div>
+        </ul>
+      </section>
+
+      <section>
+        <form th:action="@{/}" method="post" class="flex gap-2">
+          <input
+            type="text"
+            name="itemName"
+            placeholder="Digita aew o nome para renderizar em baixo"
+            class="rounded border-2 border-red text-black"
+          />
+
+          <button type="submit" class="bg-indigo-200 text-black px-4 rounded">
+            Adicionar caraw
+          </button>
+        </form>
+      </section>
+    </main>
+    <footer
+      class="py-6 text-center text-xs text-zinc-600 border-t border-zinc-900"
+    >
+      <p>&copy; 2026 Fullstack App.</p>
+    </footer>
+  </body>
+</html>
