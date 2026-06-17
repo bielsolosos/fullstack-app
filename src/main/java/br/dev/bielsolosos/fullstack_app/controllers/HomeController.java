@@ -5,6 +5,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import br.dev.bielsolosos.fullstack_app.entities.Item;
 import br.dev.bielsolosos.fullstack_app.repositories.ItemRepository;
@@ -18,21 +19,31 @@ public class HomeController {
     private final ItemRepository repository;
 
     @GetMapping("/")
-    public String home(Model model) {
-        model.addAttribute("items", repository.findAll());
-
+    public String landing() {
         return "index";
     }
 
-    @PostMapping("/")
-    public String home(String itemName) {
-        Item item = Item.builder()
-                .descricao("descrição padrão")
-                .nome(itemName)
-                .build();
-
-        repository.save(item);
-        return "redirect:/";
+    @GetMapping("/itens")
+    public String itens(Model model) {
+        model.addAttribute("items", repository.findAll());
+        return "itens";
     }
 
+    @PostMapping("/itens")
+    public String adicionarItem(String itemName) {
+        if (itemName != null && !itemName.trim().isEmpty()) {
+            Item item = Item.builder()
+                    .descricao("descrição padrão")
+                    .nome(itemName.trim())
+                    .build();
+            repository.save(item);
+        }
+        return "redirect:/itens";
+    }
+
+    @PostMapping("/itens/delete/{id}")
+    public String deletarItem(@PathVariable Long id) {
+        repository.deleteById(id);
+        return "redirect:/itens";
+    }
 }

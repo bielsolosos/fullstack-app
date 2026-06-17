@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Gerenciar Itens - Fullstack App</title>
+    <style>
+      * { font-family: 'Inter', sans-serif; }
+      .material-symbols-outlined { vertical-align: middle; }
+    </style>
+  </head>
+  <body class="bg-sys-surface text-on-surface min-h-screen">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-sys-surface/80 backdrop-blur-xl border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="/" class="text-xl font-semibold text-on-surface">Fullstack App</a>
+        <div class="flex items-center gap-2">
+          <a href="/itens" class="px-4 py-2 rounded-full text-label-large font-medium bg-primary/10 text-primary">
+            Itens
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="pt-24 pb-16 px-6">
+      <div class="max-w-2xl mx-auto">
+        <div class="mb-8">
+          <h1 class="text-3xl font-semibold text-on-surface mb-2">Seus Itens</h1>
+          <p class="text-on-surface-variant">Gerencie seus itens cadastrados</p>
+        </div>
+
+        <div class="bg-surface rounded-2xl border border-outline-variant p-6 mb-6">
+          <h2 class="text-title-medium font-semibold text-on-surface mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">add_circle</span>
+            Adicionar novo item
+          </h2>
+          <form th:action="@{/itens}" method="post" class="flex gap-3">
+            <input
+              type="text"
+              name="itemName"
+              placeholder="Digite o nome do item..."
+              class="flex-1 px-4 py-3 bg-surface-container rounded-xl border border-outline text-on-surface placeholder-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+            />
+            <button
+              type="submit"
+              class="px-6 py-3 bg-primary text-on-primary rounded-xl text-label-large font-medium shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-2"
+            >
+              <span class="material-symbols-outlined">add</span>
+              Adicionar
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-surface rounded-2xl border border-outline-variant overflow-hidden">
+          <div th:if="${not #lists.isEmpty(items)}" class="divide-y divide-outline-variant">
+            <div
+              th:each="item: ${items}"
+              class="p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors duration-150 group"
+            >
+              <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-primary font-semibold text-label-large">
+                <span th:text="${item.id}">1</span>
+              </div>
+              <span th:text="${item.nome}" class="text-body-large text-on-surface flex-1">Nome do item</span>
+              <form th:action="@{/itens/delete/{id}(id=${item.id})}" method="post" class="opacity-0 group-hover:opacity-100 transition-opacity">
+                <button type="submit" class="p-2 rounded-full hover:bg-error-container text-error transition-colors">
+                  <span class="material-symbols-outlined">delete</span>
+                </button>
+              </form>
+            </div>
+          </div>
+          <div th:if="${#lists.isEmpty(items)}" class="p-12 text-center">
+            <div class="w-16 h-16 rounded-full bg-surface-container mx-auto flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined text-on-surface-variant text-3xl">inventory_2</span>
+            </div>
+            <p class="text-on-surface text-title-medium mb-2">Nenhum item cadastrado</p>
+            <p class="text-on-surface-variant text-body-medium">Adicione seu primeiro item acima!</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#1a73e8',
+              'on-primary': '#ffffff',
+              'primary-container': '#d3e3fd',
+              secondary: '#5f6368',
+              'secondary-container': '#e8eaed',
+              tertiary: '#188038',
+              'tertiary-container': '#b3e5c1',
+              error: '#d93025',
+              'error-container': '#fce8e6',
+              surface: '#ffffff',
+              'surface-container-low': '#f8f9fa',
+              'surface-container': '#f1f3f4',
+              'surface-container-high': '#e8eaed',
+              'on-surface': '#202124',
+              'on-surface-variant': '#5f6368',
+              outline: '#dadce0',
+              'outline-variant': '#e8eaed',
+            }
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
